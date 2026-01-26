@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDBOT</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-[#f7f9fc] min-h-screen">
+
+<!-- HEADER -->
+<header class="flex items-center justify-between px-8 py-5">
+  <div class="flex items-center gap-3">
+    <div class="w-9 h-9 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center">
+      <span class="text-white font-bold">◎</span>
+    </div>
+    <span class="font-semibold text-gray-800 text-lg">PDBOT AI</span>
+  </div>
+
+  <div class="flex items-center gap-4">
+    <div class="relative">
+    </div>
+   <div class="w-9 h-9 rounded-full bg-gray-200 flex items-center justify-center">
+  <svg class="w-5 h-5 text-gray-600" fill="currentColor" viewBox="0 0 24 24">
+    <path d="M12 12c2.7 0 4.5-2.1 4.5-4.5S14.7 3 12 3 7.5 5.1 7.5 7.5 9.3 12 12 12Zm0 2c-3 0-9 1.5-9 4.5V21h18v-2.5c0-3-6-4.5-9-4.5Z"/>
+  </svg>
+</div>
+  </div>
+</header>
+
+<!-- MAIN -->
+<main class="flex flex-col items-center justify-center mt-24">
+
+  <!-- Glow -->
+  <div class="w-24 h-24 rounded-full bg-gradient-to-tr from-purple-400 to-pink-400 blur-2xl mb-6"></div>
+
+  <!-- Title -->
+  <h1 class="text-3xl font-semibold text-gray-800">Hi, I'm PDBOT</h1>
+  <p class="text-gray-500 mt-1">How can I help you today?</p>
+
+  <!-- Chat Box -->
+  <div class="mt-10 w-full max-w-3xl">
+
+    <div class="bg-white rounded-2xl shadow-lg px-6 py-4">
+
+      <div class="flex items-center gap-3">
+
+        <!-- Upload -->
+        <label class="cursor-pointer text-gray-400 hover:text-purple-600">
+          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M17 13.5H7.5a.5.5 0 0 1 0-1h9a.5.5 0 0 1 0 1Zm-3.5 3.5h-6a.5.5 0 0 1 0-1h6a.5.5 0 0 1 0 1ZM22 10v9.5A4.5 4.5 0 0 1 17.5 24h-11A4.5 4.5 0 0 1 2 19.5V4.5A4.5 4.5 0 0 1 6.5 0h5.5l5.5 5.5A4.5 4.5 0 0 1 22 10Z"/>
+          </svg>
+          <input type="file" id="pdfFile" class="hidden">
+        </label>
+
+        <!-- Input -->
+        <input
+          id="question"
+          type="text"
+          placeholder="Ask anything from your document..."
+          class="flex-grow text-gray-700 outline-none"
+        />
+
+        <!-- Send -->
+        <button onclick="sendQuery()"
+          class="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-full">
+          ➤
+        </button>
+      </div>
+    </div>
+
+    <!-- Modes -->
+    <div class="flex justify-center gap-3 mt-5 text-md">
+      <span class="px-4 py-1 bg-white rounded-full shadow">Upload a document. Ask questions. Get precise answers.</span>
+<!--      <span class="px-4 py-1 bg-white rounded-full shadow">In-depth</span>-->
+<!--      <span class="px-4 py-1 bg-white rounded-full shadow">Holistic</span>-->
+    </div>
+
+    <!-- Response -->
+    <div id="responseBox" class="hidden mt-6 bg-white p-6 rounded-xl shadow">
+      <h3 class="font-semibold mb-2">Answer</h3>
+      <p id="answerText" class="text-gray-700"></p>
+    </div>
+  </div>
+
+</main>
+
+<script>
+async function sendQuery() {
+  const file = document.getElementById("pdfFile").files[0];
+  const question = document.getElementById("question").value;
+
+  if (!file || !question) {
+    alert("Upload a PDF and ask a question.");
+    return;
+  }
+
+  const formData = new FormData();
+  formData.append("pdf", file);
+  formData.append("question", question);
+
+  const responseBox = document.getElementById("responseBox");
+  const answerText = document.getElementById("answerText");
+
+  responseBox.classList.remove("hidden");
+  answerText.innerText = "Thinking...";
+
+  const res = await fetch("/ask", {
+    method: "POST",
+    body: formData
+  });
+
+  const data = await res.json();
+  answerText.innerText = data.answer;
+}
+</script>
+
+</body>
+</html>
