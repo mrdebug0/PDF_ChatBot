@@ -10,7 +10,7 @@ app = Flask(__name__)
 
 OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY")
 
-
+# reads pdf
 def extract_text_from_pdf(path):
     text = ""
     reader = PdfReader(path)
