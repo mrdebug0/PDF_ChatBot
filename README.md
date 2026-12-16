@@ -1,32 +1,91 @@
-# PDF Chatbot 🤖
+# PDF Chatbot 
 
-An AI-powered web application that allows users to upload PDF documents and ask questions to get accurate, document-based answers.
+**Chat with your documents. Get answers powered by AI.**
 
-## Features
-- Upload PDF files
-- Ask questions in natural language
-- AI-generated responses
-- Clean and simple UI
-- Fast and lightweight
+PDF Chatbot is an AI-powered web application that lets users interact with PDF documents through natural language. Upload a document, ask questions, and receive AI-generated answers based on its content.
 
-## Tech Stack
-- Python (Flask)
-- HTML, Tailwind CSS
-- OpenRouter API
-- PyPDF2
+## ✨ Features
 
-## How to Run
-1. Install dependencies: 
-2. Add your API key in `.env`:
-3. Run the app:
-4. Open in browser: http://127.0.0.1:5000
-5. 
-## Description
-This project allows users to interact with PDF documents using AI. Users can upload a file and ask questions, and the system extracts relevant information from the document to generate accurate answers.
+- **PDF Upload:** Upload PDF documents for analysis.
+- **Natural Language Queries:** Ask questions about your document in plain English.
+- **AI-Powered Responses:** Generate contextual answers using an LLM.
+- **Document-Based Interaction:** Get answers grounded in the extracted PDF text.
+- **Simple Interface:** Clean and intuitive web experience.
 
-## Author
-Developed as an academic project.
-=======
-# Advance-Chat-Bot-1
->>>>>>> 71989fb7b2d63907e159a9098b2fe1dc51efd668
-# PDF_ChatBot
+## 🛠️ Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | Backend development |
+| Flask | Web framework |
+| HTML | Frontend structure |
+| Tailwind CSS | UI styling |
+| PyPDF2 | PDF text extraction |
+| OpenRouter API | AI model integration |
+
+## ⚙️ Getting Started
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/mrdebug0/PDF_ChatBot.git
+cd PDF_ChatBot
+```
+
+### 2. Create a virtual environment
+
+```bash
+python -m venv .venv
+```
+
+Activate it on Windows:
+
+```powershell
+.venv\Scripts\activate
+```
+
+### 3. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Configure environment variables
+
+Create a `.env` file in the project root and add your OpenRouter API key:
+
+```env
+OPENROUTER_API_KEY=your_api_key_here
+```
+
+### 5. Run the application
+
+```bash
+python app.py
+```
+
+### 6. Open in your browser
+
+Visit [http://127.0.0.1:5000](http://127.0.0.1:5000).
+
+## 💡 How It Works
+
+1. Upload a PDF document through the web interface.
+2. Extract text from the uploaded document using PyPDF2.
+3. Submit a question in natural language.
+4. Send the document context and question to an AI model through OpenRouter.
+5. Display the generated response in the application.
+
+## 🎯 Project Objective
+
+The goal of this project is to make information retrieval from PDF documents easier and more interactive by combining document processing with large language models.
+
+## 👨‍💻 Author
+
+**Prashant Menaria**
+
+B.Tech Computer Science & Engineering
+
+---
+
+*Built with Python, Flask, and AI.*
