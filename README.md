@@ -26,3 +26,7 @@ This project allows users to interact with PDF documents using AI. Users can upl
 
 ## Author
 Developed as an academic project.
+=======
+# Advance-Chat-Bot-1
+>>>>>>> 71989fb7b2d63907e159a9098b2fe1dc51efd668
+# PDF_ChatBot
