@@ -1,39 +1,78 @@
-# PDBOT — AI-Powered PDF Question Answering
+<div align="center">
 
-Chat with your PDF documents using natural language. PDBOT extracts document text and uses an LLM through OpenRouter to generate context-aware answers.
+# PDBOT — AI PDF Chatbot
+### Ask questions. Understand your documents.
 
-<p>
-  <a href="https://github.com/mrdebug0/PDF_ChatBot">Source Code</a> ·
-  <a href="https://github.com/mrdebug0">GitHub Profile</a> ·
-  <a href="https://www.linkedin.com/in/prashant-menaria-43a7b4320/">LinkedIn</a>
-</p>
+A lightweight document question-answering application that lets users upload PDFs and ask questions in natural language.
+
+[![Python](https://img.shields.io/badge/Python-3.x-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Flask](https://img.shields.io/badge/Backend-Flask-000000?logo=flask)](https://flask.palletsprojects.com/)
+[![AI](https://img.shields.io/badge/AI-OpenRouter-6C5CE7)](https://openrouter.ai/)
+[![Repository](https://img.shields.io/badge/Source-GitHub-181717?logo=github)](https://github.com/mrdebug0/PDF_ChatBot)
+
+</div>
 
 ---
 
-**Chat with your documents. Get answers powered by AI.**
+## Overview
 
-PDF Chatbot is an AI-powered web application that lets users interact with PDF documents through natural language. Upload a document, ask questions, and receive AI-generated answers based on its content.
+PDBOT is an AI-powered PDF assistant built with Flask. It extracts text from uploaded PDF documents and sends the relevant document context together with the user's question to an LLM through OpenRouter. The application then displays a natural-language response grounded in the available document text.
+
+## Contents
+
+- [Features](#-features)
+- [How It Works](#-how-it-works)
+- [Technology Stack](#-technology-stack)
+- [Getting Started](#-getting-started)
+- [Configuration](#-configuration)
+- [Use Cases](#-use-cases)
 
 ## ✨ Features
 
-- **PDF Upload:** Upload PDF documents for analysis.
-- **Natural Language Queries:** Ask questions about your document in plain English.
-- **AI-Powered Responses:** Generate contextual answers using an LLM.
-- **Document-Based Interaction:** Get answers grounded in the extracted PDF text.
-- **Simple Interface:** Clean and intuitive web experience.
-
-## 🛠️ Tech Stack
-
-| Technology | Purpose |
+| Feature | Description |
 |---|---|
-| Python | Backend development |
-| Flask | Web framework |
-| HTML | Frontend structure |
-| Tailwind CSS | UI styling |
-| PyPDF2 | PDF text extraction |
-| OpenRouter API | AI model integration |
+| PDF upload | Upload a PDF document through the web interface. |
+| Text extraction | Extract document text using PyPDF2. |
+| Natural-language questions | Ask questions about the uploaded document in plain language. |
+| Context-aware answers | Send extracted document context to an LLM through OpenRouter. |
+| Simple web interface | Interact with documents through a straightforward Flask application. |
 
-## ⚙️ Getting Started
+## 🔍 How It Works
+
+```text
+PDF upload
+    |
+    v
+Extract PDF text (PyPDF2)
+    |
+    v
+User asks a question
+    |
+    v
+Send question + document context to OpenRouter
+    |
+    v
+Generate and display an AI response
+```
+
+## 🧰 Technology Stack
+
+| Technology | Role |
+|---|---|
+| Python | Application logic |
+| Flask | Backend web framework |
+| HTML | Page structure |
+| Tailwind CSS | Interface styling |
+| PyPDF2 | PDF text extraction |
+| OpenRouter API | LLM integration |
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Python 3.9+
+- pip
+- An OpenRouter API key
 
 ### 1. Clone the repository
 
@@ -42,16 +81,20 @@ git clone https://github.com/mrdebug0/PDF_ChatBot.git
 cd PDF_ChatBot
 ```
 
-### 2. Create a virtual environment
+### 2. Create and activate a virtual environment
+
+**Windows PowerShell**
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+```
+
+**macOS / Linux**
 
 ```bash
 python -m venv .venv
-```
-
-Activate it on Windows:
-
-```powershell
-.venv\Scripts\activate
+source .venv/bin/activate
 ```
 
 ### 3. Install dependencies
@@ -60,52 +103,39 @@ Activate it on Windows:
 pip install -r requirements.txt
 ```
 
-### 4. Configure environment variables
+### 4. Configure your API key
 
-Create a `.env` file in the project root and add your OpenRouter API key:
+Create a `.env` file in the project root:
 
 ```env
 OPENROUTER_API_KEY=your_api_key_here
 ```
 
-### 5. Run the application
+Keep API keys private. Do not commit your `.env` file.
+
+### 5. Start the application
 
 ```bash
 python app.py
 ```
 
-### 6. Open in your browser
+Open http://127.0.0.1:5000 in your browser.
 
-Visit [http://127.0.0.1:5000](http://127.0.0.1:5000).
+## 🎯 Use Cases
 
-## 💡 How It Works
+- Finding information in notes and study material.
+- Asking questions about reports and reference documents.
+- Reviewing long PDFs without manually searching every page.
+- Exploring document-based AI question answering.
 
-1. Upload a PDF document through the web interface.
-2. Extract text from the uploaded document using PyPDF2.
-3. Submit a question in natural language.
-4. Send the document context and question to an AI model through OpenRouter.
-5. Display the generated response in the application.
+## 🔗 Links
 
-## 🎯 Project Objective
-
-The goal of this project is to make information retrieval from PDF documents easier and more interactive by combining document processing with large language models.
-
-## 👨‍💻 Author
-
-**Prashant Menaria**
-
-B.Tech Computer Science & Engineering
-
----
-
-*Built with Python, Flask, and AI.*
-
-
----
+- **Repository:** https://github.com/mrdebug0/PDF_ChatBot
+- **GitHub profile:** https://github.com/mrdebug0
+- **Portfolio:** https://mrdebug0.github.io/Portfolio/
 
 ## Author
 
-**Prashant Menaria** · B.Tech Computer Science & Engineering (2027)
+**Prashant Menaria** · B.Tech Computer Science Engineering · Expected 2027
 
-- GitHub: https://github.com/mrdebug0
-- LinkedIn: https://www.linkedin.com/in/prashant-menaria-43a7b4320/
+[GitHub](https://github.com/mrdebug0) · [LinkedIn](https://www.linkedin.com/in/prashant-menaria-43a7b4320/)
