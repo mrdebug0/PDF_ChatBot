@@ -1,4 +1,14 @@
-# PDF Chatbot 
+# PDBOT — AI-Powered PDF Question Answering
+
+Chat with your PDF documents using natural language. PDBOT extracts document text and uses an LLM through OpenRouter to generate context-aware answers.
+
+<p>
+  <a href="https://github.com/mrdebug0/PDF_ChatBot">Source Code</a> ·
+  <a href="https://github.com/mrdebug0">GitHub Profile</a> ·
+  <a href="https://www.linkedin.com/in/prashant-menaria-43a7b4320/">LinkedIn</a>
+</p>
+
+---
 
 **Chat with your documents. Get answers powered by AI.**
 
@@ -89,3 +99,13 @@ B.Tech Computer Science & Engineering
 ---
 
 *Built with Python, Flask, and AI.*
+
+
+---
+
+## Author
+
+**Prashant Menaria** · B.Tech Computer Science & Engineering (2027)
+
+- GitHub: https://github.com/mrdebug0
+- LinkedIn: https://www.linkedin.com/in/prashant-menaria-43a7b4320/
